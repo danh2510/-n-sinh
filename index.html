@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luyện tập Sinh học 11</title>
+<style>
+:root{--bg:#f4efff;--card:#fff;--tx:#2b2150;--mu:#6b6590;--pr:#7c3aed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17122b;--card:#241d44;--tx:#f1ecff;--mu:#a69fc9;--pr:#a78bfa;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.w{max-width:680px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+h1{margin:0 0 8px;font-size:26px}p{color:var(--mu);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+.go{background:var(--pr);color:#fff;font-weight:700;padding:14px 22px;font-size:17px;width:100%;box-shadow:0 4px 0 rgba(0,0,0,.25);margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px;gap:8px}
+.pill{background:var(--card);padding:6px 12px;border-radius:99px;font-size:14px}
+.bar{height:8px;background:var(--card);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--pr);transition:width .2s linear}
+.q{font-size:19px;font-weight:600;line-height:1.45;margin:6px 0 16px}
+.tag{font-size:12px;color:var(--pr);font-weight:700;text-transform:uppercase}
+.opts{display:grid;gap:10px}
+.o{display:flex;gap:10px;align-items:center;text-align:left;padding:14px;color:#fff;font-weight:600;font-size:16px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.o b{background:rgba(255,255,255,.28);border-radius:8px;min-width:30px;height:30px;display:grid;place-items:center}
+.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#d89e00}.c3{background:#26890c}
+.o.ok{outline:4px solid #22c55e}.o.bad{opacity:.45}.o.no{outline:4px solid #111;opacity:.7}
+.fb{margin-top:14px;padding:12px;border-radius:12px;font-weight:700}.fb.y{background:#16a34a22;color:#16a34a}.fb.n{background:#dc262622;color:#dc2626}
+.big{font-size:52px;font-weight:800;color:var(--pr);margin:4px 0}
+.rv{border-top:1px solid #8884;padding:10px 0;font-size:15px}.rv span{color:#16a34a;font-weight:700}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const T="Đúng,Sai".split(",");
+// [câu hỏi, [đáp án], index đúng, nhóm]
+const D=[
+["Quá trình dinh dưỡng ở động vật gồm các giai đoạn là",["lấy nước, lấy thức ăn, hấp thụ nước và đồng hóa các chất","lấy thức ăn, tiêu hóa thức ăn, hấp thụ chất dinh dưỡng và đồng hóa các chất","lấy thức ăn, tiêu hóa thức ăn và bài tiết chất thải","tiêu hóa thức ăn, hấp thụ chất dinh dưỡng và đồng hóa các chất"],1,"Tiêu hóa"],
+["Quá trình tiêu hóa thức ăn trong hệ tiêu hóa của người diễn ra theo trình tự nào?",["Miệng → ruột non → dạ dày → hầu → ruột già → hậu môn","Miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn","Miệng → ruột non → thực quản → dạ dày → ruột già → hậu môn","Miệng → dạ dày → ruột non → thực quản → ruột già → hậu môn"],1,"Tiêu hóa"],
+["Tại sao cần có chế độ ăn phù hợp với mỗi lứa tuổi, giới tính và tình trạng sinh lí?",["Nhu cầu về chất béo khác nhau","Nhu cầu về năng lượng và các chất dinh dưỡng khác nhau","Sở thích ăn uống khác nhau","Các bệnh về tiêu hóa khác nhau"],1,"Tiêu hóa"],
+["Hấp thụ chất dinh dưỡng chủ yếu diễn ra ở",["Miệng","Dạ dày","Ruột non","Ruột già"],2,"Tiêu hóa"],
+["Chế độ ăn uống khoa học là",["bổ sung nhiều chất béo và chất xơ","nhiều rau xanh và chất xơ","đủ năng lượng và đủ muối khoáng mà cơ thể cần","đủ năng lượng và đủ các chất mà cơ thể cần"],3,"Tiêu hóa"],
+["Các nhu động của ruột non có tác dụng",["làm nhỏ thức ăn, hấp thụ lại nước và đẩy thức ăn về phía ruột già","nhào trộn thức ăn với enzyme lysosome, đẩy thức ăn dịch chuyển về phía ruột già","nhào trộn thức ăn với dịch tụy, dịch mật, dịch ruột, đẩy thức ăn dịch chuyển về phía dạ dày","nhào trộn thức ăn với dịch tụy, dịch mật, dịch ruột, đồng thời đẩy thức ăn dịch chuyển về phía ruột già"],3,"Tiêu hóa"],
+["Tại sao người không dung nạp lactose không thể tiêu hóa được sữa?",["Cơ thể sản xuất quá nhiều enzyme lactase","Sữa ngăn cản tiêu hóa cơ học trong ruột non","Cơ thể không có enzyme lactase – enzyme thủy phân lactose","Cơ thể không có enzyme pepsin – enzyme thủy phân lactose"],2,"Tiêu hóa"],
+["Enzyme có trong nước bọt giúp thủy phân tinh bột thành đường maltose là",["amylase","pepsin","lactase","sucrase"],0,"Tiêu hóa"],
+["Phát biểu nào SAI khi nói về giai đoạn tiêu hóa thức ăn?",["Ở động vật chưa có cơ quan tiêu hóa, thức ăn được tiêu hóa ngoại bào","Ở động vật có túi tiêu hóa, thức ăn được tiêu hóa ngoại bào và nội bào","Tiêu hóa trong ống tiêu hóa có ở hầu hết động vật không xương sống và có xương sống","Tiêu hóa nội bào là tiêu hóa thức ăn diễn ra bên trong tế bào"],0,"Tiêu hóa"],
+["Phát biểu nào đúng khi nói về các kiểu lấy thức ăn của động vật?",["Có 2 kiểu chính: ăn lọc và ăn hút","Ăn hút là kiểu lọc nước qua bộ phận chuyên hóa để lấy thức ăn","Động vật ăn hút có cấu tạo miệng phù hợp với đục lỗ và hút dịch","Hổ là động vật lấy thức ăn theo kiểu ăn hút"],2,"Tiêu hóa"],
+["Ở động vật, bộ phận hoặc cơ quan thực hiện trao đổi khí O₂ và CO₂ với môi trường gọi là",["ống trao đổi khí","bề mặt trao đổi khí","áp suất trao đổi khí","thể tích trao đổi khí"],1,"Hô hấp"],
+["Phổi ở người có diện tích bề mặt trao đổi khí rất lớn là do",["phổi được cấu tạo từ hàng triệu phế nang","phổi được cấu tạo từ hàng triệu khí quản","phổi có các van đóng, mở phối hợp nhịp nhàng","phổi có hệ thống túi khí nhiều và phân nhánh"],0,"Hô hấp"],
+["Vì sao lưỡng cư có thể sống được cả ở môi trường nước và môi trường cạn?",["Nguồn thức ăn ở hai môi trường đều phong phú","Chi có màng, vừa bơi vừa nhảy được","Da ẩm ướt khi ở dưới nước và khô ráo khi ở trên cạn","Có khả năng hô hấp bằng da và phổi"],3,"Hô hấp"],
+["Rèn luyện thể dục, thể thao có lợi ích gì đối với hệ hô hấp?",["Giúp cơ hô hấp phát triển to hơn, săn chắc hơn, co khỏe hơn","Giúp tăng nhịp thở, lấy được nhiều khí oxygen hơn","Giúp giảm thể tích khi hít vào hoặc thở ra, giảm áp lực lên phổi","Giúp phòng chống mọi bệnh tật gây ra với hệ hô hấp"],0,"Hô hấp"],
+["Khi nuôi tôm, cá mật độ cao người ta dùng máy sục khí vào nước nhằm",["loại bỏ tạp chất và vi sinh vật, giúp tôm, cá khỏe hơn","giúp nước trong hơn để tôm, cá nhìn thấy thức ăn","đảm bảo đủ lượng carbon dioxide giúp tôm, cá hô hấp","đảm bảo đủ lượng oxygen trong nước giúp tôm, cá hô hấp"],3,"Hô hấp"],
+["Phát biểu nào SAI khi nói về trao đổi khí qua mang?",["Cá xương là động vật trao đổi khí qua mang","Mang cá được cấu tạo từ các cung mang, sợi mang và phiến mang","Mỗi mang gồm 2 cung mang, mỗi cung mang có 4 sợi mang, mỗi sợi mang có nhiều phiến mang","Hệ thống mao mạch trên phiến mang là nơi trao đổi khí O₂ và CO₂ với dòng nước chảy qua phiến mang"],2,"Hô hấp"],
+["Nhờ hoạt động của các cơ hô hấp làm thay đổi thể tích khoang miệng và khoang mang, làm cho",["dòng nước giàu O₂ đi qua mang theo hai chiều song song, không bị ngắt quãng","dòng nước giàu O₂ đi qua mang theo một chiều liên tục, không bị ngắt quãng","dòng nước giàu CO₂ đi qua mang theo hai chiều song song","dòng nước giàu CO₂ đi qua mang theo một chiều liên tục"],1,"Hô hấp"],
+["Trao đổi khí của Ruột khoang và Giun dẹp thuộc hình thức",["trao đổi khí qua mang","trao đổi khí qua hệ thống ống khí","trao đổi khí qua bề mặt cơ thể","trao đổi khí qua phổi"],2,"Hô hấp"],
+["Thông khí ở côn trùng là",["nhờ khí O₂ và CO₂ khuếch tán qua toàn bộ bề mặt cơ thể","nhờ hoạt động của các cơ hô hấp làm thay đổi thể tích khoang miệng và khoang mang","nhờ hoạt động của các cơ hô hấp làm thay đổi thể tích khoang thân, phối hợp với đóng, mở các van lỗ thở","nhờ hoạt động của các cơ hô hấp làm thay đổi thể tích các van lỗ thở, phối hợp với đóng, mở thành bụng"],2,"Hô hấp"],
+["Hệ tuần hoàn của động vật được cấu tạo từ các bộ phận là",["dịch tuần hoàn, tim và hệ thống mạch máu","dịch tuần hoàn, tim và máu","máu, nước mô và tim","máu, tim và hệ thống bạch huyết"],0,"Tuần hoàn"],
+["Vì sao ở người già, khi huyết áp cao dễ bị xuất huyết não?",["Mạch xơ cứng, máu ứ đọng nên dễ làm vỡ mạch","Mạch xơ cứng nên không co bóp được","Mạch bị xơ cứng, tính đàn hồi kém, đặc biệt các mạch ở não, khi huyết áp cao dễ làm vỡ mạch","Thành mạch dày lên, tính đàn hồi kém nên dễ vỡ mạch"],2,"Tuần hoàn"],
+["Hệ dẫn truyền tim hoạt động theo trật tự là",["nút xoang nhĩ → hai tâm nhĩ và nút nhĩ thất → bó His → mạng lưới Purkinje → các tâm thất, tâm thất co","nút nhĩ thất → hai tâm nhĩ và nút xoang nhĩ → bó His → mạng lưới Purkinje","nút xoang nhĩ → hai tâm nhĩ và nút nhĩ thất → mạng lưới Purkinje → bó His","nút nhĩ thất → hai tâm thất → bó His → mạng lưới Purkinje"],0,"Tuần hoàn"],
+["Ở người trưởng thành, mỗi chu kì tim kéo dài khoảng 0,8s, trong đó",["tâm nhĩ co 0,3s; tâm thất co 0,1s; dãn chung 0,4s","tâm nhĩ co 0,1s; tâm thất co 0,3s; dãn chung 0,4s","tâm nhĩ co 0,1s; tâm thất co 0,4s; dãn chung 0,3s","tâm nhĩ co 0,4s; tâm thất co 0,1s; dãn chung 0,1s"],1,"Tuần hoàn"],
+["Phát biểu nào đúng về đặc điểm của mao mạch phù hợp với chức năng trao đổi chất với tế bào?",["Số lượng mao mạch ít, giúp trao đổi chất nhanh hơn","Số lượng mao mạch rất lớn, tạo ra diện tích trao đổi chất giữa máu và tế bào lớn","Thành mao mạch cấu tạo từ các lớp mô liên kết, lớp tế bào biểu mô dẹt","Vận tốc máu chảy nhanh, giúp trao đổi chất nhanh hơn"],1,"Tuần hoàn"],
+["Hoạt động tim mạch được điều hòa bằng cơ chế",["hô hấp và tuần hoàn, qua đó điều hòa tuần hoàn máu","hô hấp và thể dịch, qua đó điều hòa tuần hoàn máu","thần kinh và thể dịch, qua đó điều hòa tuần hoàn máu","thần kinh và tim mạch, qua đó điều hòa tuần hoàn máu"],2,"Tuần hoàn"],
+["Trao đổi khí ở chim (hình A và B). Chọn Đúng/Sai cho từng ý:",["Phổi chim thông với hệ thống túi khí.","Khi hít vào và thở ra, các túi khí đều đầy không khí.","Hình [A] là hoạt động thở ra, [B] là hoạt động hít vào.","Ở gà nhà, do không còn đời sống thường xuyên bay lượn nên các túi khí tiêu giảm và phổi thêm phế nang."],[1,0,0,0],"Nhiều ý"],
+["Ông Sơn, 50 tuổi, đo huyết áp trên máy: SYS 140, DIA 90, PULSE 83. Chọn Đúng/Sai:",["Huyết áp tâm thu (ứng với lúc tim co) bằng 140 mmHg.","Huyết áp tâm trương (ứng với lúc tim dãn) bằng 90 mmHg.","Nếu kĩ thuật và kết quả đo chính xác thì ông Sơn bị bệnh cao huyết áp.","Nếu bác sĩ đo bằng huyết áp kế đồng hồ thì khi nghe thấy tiếng tim đập đầu tiên là lúc kim đồng hồ chỉ vào số 90."],[1,1,1,0],"Nhiều ý"],
+["Nghiên cứu ở người phụ nữ khi tập thể dục: huyết áp tâm thu 110→145, tâm trương 70→60 mmHg; nhịp tim 75→130/phút; thể tích tâm thu 80→110 mL; PO₂ động mạch 100→100, tĩnh mạch 40→25 mmHg. Chọn Đúng/Sai:",["Khi tập luyện, huyết áp tâm thu tăng lên và huyết áp tâm trương giảm đi.","Khi tập luyện, thể tích tâm thu tăng lên.","PO₂ ở tĩnh mạch giảm vì tế bào đã sử dụng ít oxygen hơn.","Cơ thể hoạt động, tim cần gia tăng nhịp để đẩy các chất cần thiết đến tế bào nên nhịp tim tăng khi tập luyện."],[1,1,0,1],"Nhiều ý"],
+["Hệ tuần hoàn hở (hình: tim → [A] → dịch tuần hoàn bao quanh tế bào → [B] → tim). Chọn Đúng/Sai:",["[A] là tĩnh mạch, [B] là mao mạch.","Có một đoạn máu không chảy trong mạch kín.","Dịch tuần hoàn là máu thuần túy, không lẫn dịch mô.","Dịch tuần hoàn trao đổi chất với tế bào qua mao mạch."],[0,1,0,0],"Nhiều ý"],
+["Hô hấp bằng mang ở cá xương. Chọn Đúng/Sai:",["Miệng và nắp mang cùng tham gia vào hoạt động hô hấp.","Cách sắp xếp các mao mạch trên mang giúp dòng nước qua mang chảy song song cùng chiều với dòng máu.","Hoạt động của miệng và nắp mang làm cho 1 lượng nước được đẩy qua đẩy lại tiếp xúc với mang nhiều lần giúp cá lấy được 80% lượng oxi trong nước.","Khi cá ở trên cạn, diện tích trao đổi khí giảm mạnh nên cá nhanh chết."],[1,0,0,1],"Nhiều ý"],
+["Chu kì tim người trưởng thành 0,8 giây. Pha co tâm nhĩ kéo dài bao nhiêu giây?",["0,1","0,3","0,4","0,8"],0,"Trả lời ngắn"],
+["Các tế bào: hồng cầu, tiểu cầu, bạch cầu trung tính, đại thực bào. Có bao nhiêu tế bào có khả năng thực bào?",["1","2","3","4"],1,"Trả lời ngắn"],
+["Các nhóm động vật: lưỡng cư, bò sát, sâu bọ, cá, thú, giun đốt, chim. Có bao nhiêu nhóm có hệ tuần hoàn kép?",["3","4","5","6"],1,"Trả lời ngắn"],
+["Các nhóm: cá xương, chim, thú, lưỡng cư, bò sát (trừ cá sấu). Ở tim của bao nhiêu nhóm có máu đi nuôi cơ thể là máu đỏ tươi?",["1","2","3","4"],1,"Trả lời ngắn"],
+["Các đáp ứng: sốt, viêm, dị ứng, thực bào, tiết interferon. Có bao nhiêu đáp ứng của miễn dịch KHÔNG đặc hiệu?",["2","3","4","5"],2,"Trả lời ngắn"],
+["Các loài: rùa biển, rắn, khỉ, chim, ếch, cá voi. Có bao nhiêu loài có cơ quan hô hấp gồm phổi và túi khí?",["1","2","3","4"],0,"Trả lời ngắn"]
+];
+const ans=d=>d[3]=="Nhiều ý"?d[2].map((v,n)=>"abcd"[n]+") "+(v?"Đúng":"Sai")).join(" · "):d[1][d[2]];
+function showG(d){clearInterval(tm);lock=false;d.u=d[1].map(()=>-1);
+app.innerHTML=`<div class="top"><span class="pill">${i+1}/${Q.length}</span><span class="pill">🔥 ${st}</span><span class="pill">⭐ ${sc}</span><span class="pill">⏱ Không tính giờ</span></div><div class="card"><div class="tag">Nhiều ý đúng/sai</div><div class="q">${d[0]}</div>${d[1].map((x,n)=>`<div class="rv"><div>${"abcd"[n]}) ${x}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="o c1" style="flex:1;justify-content:center" id="y${n}" onclick="sel(${n},1)">Đúng</button><button class="o c0" style="flex:1;justify-content:center" id="n${n}" onclick="sel(${n},0)">Sai</button></div><div id="r${n}"></div></div>`).join("")}<div id="f"></div><button class="go" id="ck" onclick="chk()">Kiểm tra</button></div>`}
+function sel(n,v){if(lock)return;Q[i].u[n]=v;[["y",1],["n",0]].forEach(([p,x])=>{const e=document.getElementById(p+n);e.style.opacity=v==x?1:.4;e.style.outline=v==x?"4px solid #111":"none"})}
+function chk(){const d=Q[i];if(lock)return;if(d.u.includes(-1)){f.innerHTML='<div class="fb n">Hãy chọn Đúng hoặc Sai cho tất cả các ý.</div>';return}
+lock=true;let c=0;d.u.forEach((v,n)=>{const o=v==d[2][n];c+=o;document.getElementById("r"+n).innerHTML=`<div class="fb ${o?"y":"n"}">${o?"✔ Chính xác":"✘ Sai"} — Đáp án: ${d[2][n]?"Đúng":"Sai"}</div>`});
+sc+=c*150;if(c==d[1].length){st++;best=Math.max(best,st)}else{st=0;wrong.push(d)}
+f.innerHTML=`<div class="fb ${c==d[1].length?"y":"n"}">Đúng ${c}/${d[1].length} ý · +${c*150} điểm</div>`;
+ck.textContent=i+1<Q.length?"Câu tiếp theo →":"Xem kết quả";ck.onclick=next}
+const L="ABCD",app=document.getElementById("app");
+let Q,i,sc,st,best,wrong,tm,left,lock,TL=25;
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function home(m){app.innerHTML=`<div class="card"><h1>🧬 Luyện tập Sinh học</h1><p>${D.length} câu: trắc nghiệm, đúng/sai, trả lời ngắn. Câu trắc nghiệm có ${TL} giây/câu; câu nhiều ý đúng/sai không tính giờ — trả lời nhanh và đúng liên tiếp để nhận thêm điểm!</p>${m||""}<button class="go" onclick="start(false)">▶ Bắt đầu (tất cả)</button><button class="go" style="background:#1368ce" onclick="start(true)">🎲 Ngẫu nhiên 15 câu</button></div>`}
+function start(r){Q=r?sh(D).slice(0,15):D.slice();i=0;sc=0;st=0;best=0;wrong=[];show()}
+function show(){clearInterval(tm);lock=false;left=TL;const d=Q[i];if(d[3]=="Nhiều ý")return showG(d);const mc=1;
+const order=d[3]=="Đúng/Sai"?[0,1]:sh([0,1,2,3]);d.ord=order;
+app.innerHTML=`<div class="top"><span class="pill">${i+1}/${Q.length}</span><span class="pill">🔥 ${st}</span><span class="pill">⭐ ${sc}</span><span class="pill" id="t">${TL}s</span></div><div class="bar"><i id="b" style="width:100%"></i></div><div class="card"><div class="tag">${d[3]}</div><div class="q">${d[0]}</div><div class="opts">${order.map((k,n)=>`<button class="o c${d[3]=="Đúng/Sai"?n:n}" data-k="${k}" onclick="pick(${k})"><b>${d[3]=="Đúng/Sai"?(n?"✗":"✓"):L[n]}</b>${d[1][k]}</button>`).join("")}</div><div id="f"></div></div>`;
+tm=setInterval(()=>{left--;t.textContent=left+"s";b.style.width=left/TL*100+"%";if(left<=0)pick(-1)},1000)}
+function pick(k){if(lock)return;lock=true;clearInterval(tm);const d=Q[i],ok=k==d[2];
+document.querySelectorAll(".o").forEach(e=>{const x=+e.dataset.k;if(x==d[2])e.classList.add("ok");else if(x==k)e.classList.add("no");else e.classList.add("bad")});
+let g=0;if(ok){st++;best=Math.max(best,st);g=500+left*12+Math.min(st-1,5)*50;sc+=g}else{st=0;wrong.push(d)}
+f.innerHTML=`<div class="fb ${ok?"y":"n"}">${k==-1?"⏰ Hết giờ! ":ok?"🎉 Chính xác! +"+g+" điểm":"❌ Sai rồi. "}${ok?"":"Đáp án: "+d[1][d[2]]}</div><button class="go" onclick="next()">${i+1<Q.length?"Câu tiếp theo →":"Xem kết quả"}</button>`}
+function next(){i++;i<Q.length?show():end()}
+function end(){const ok=Q.length-wrong.length,p=Math.round(ok/Q.length*100);
+app.innerHTML=`<div class="card" style="text-align:center"><h1>${p>=80?"🏆 Xuất sắc!":p>=50?"👍 Khá tốt!":"💪 Cố lên!"}</h1><div class="big">${sc}</div><p>điểm · ${ok}/${Q.length} câu đúng (${p}%) · chuỗi đúng dài nhất: ${best}</p><button class="go" onclick="start(false)">🔁 Làm lại</button>${wrong.length?`<button class="go" style="background:#e21b3c" onclick="redo()">Luyện ${wrong.length} câu sai</button>`:""}</div>${wrong.length?`<div class="card" style="margin-top:14px"><b>Các câu làm sai</b>${wrong.map(d=>`<div class="rv">${d[0]}<br><span>✔ ${ans(d)}</span></div>`).join("")}</div>`:""}`}
+function redo(){Q=sh(wrong);i=0;sc=0;st=0;best=0;wrong=[];show()}
+home();
+</script></body></html>
